@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 2px solid #444;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-header h1 {
+    font-size: 2.5rem;
+    color: #ff6b6b;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    margin-bottom: 20px;
+}
+
+.health-bars {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.player-health {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px;
+}
+
+.player-health span {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.health-bar {
+    width: 100%;
+    height: 20px;
+    background: #333;
+    border: 2px solid #666;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+    width: 100%;
+    transition: width 0.3s ease;
+}
+
+#gameCanvas {
+    border: 3px solid #666;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #87ceeb 0%, #98fb98 70%, #8fbc8f 100%);
+    display: block;
+    margin: 0 auto;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.player-controls {
+    flex: 1;
+    text-align: center;
+}
+
+.player-controls h3 {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.player-controls p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+.game-info {
+    flex: 1;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.start-btn, .reset-btn {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.start-btn:hover, .reset-btn:hover {
+    background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+.reset-btn {
+    background: linear-gradient(45deg, #666, #888);
+}
+
+.reset-btn:hover {
+    background: linear-gradient(45deg, #888, #666);
+    box-shadow: 0 5px 15px rgba(136, 136, 136, 0.4);
+}
+
+.game-status {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 1100px) {
+    .game-container {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        max-width: 800px;
+        height: auto;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .player-controls {
+        width: 100%;
+    }
+    
+    .health-bars {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .player-health {
+        width: 100%;
+        max-width: 300px;
+    }
+}
